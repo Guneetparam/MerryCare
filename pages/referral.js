@@ -166,7 +166,6 @@ const Referral = () => {
                     </p>
                     <p style={{ marginTop: "10px" }}>
                       Participants, families and professionals can all use this form. Fill in as much as you know.
-                      <strong> Only a phone number or email address is required</strong> so we can contact you.
                     </p>
                   </div>
 
