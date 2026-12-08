@@ -170,7 +170,7 @@ const Referral = () => {
                     </p>
                   </div>
 
-                  <div style={{ position: "sticky", top: "90px", zIndex: 5, background: "#fff", padding: "10px 0", marginBottom: "30px" }}>
+                  <div style={{ position: "sticky", top: "125px", zIndex: 5, background: "#fff", padding: "10px 0", marginBottom: "30px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "14px", marginBottom: "6px" }}>
                       <span>{hasContact ? "✓ Contact details added, you can submit any time" : "Add a phone number or email to submit"}</span>
                       <span>{pct}% complete</span>
