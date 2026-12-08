@@ -55,15 +55,15 @@ const Contact = () => {
                     <ul>
                       <li>
                         <span>Phone Number</span>
-                        <a href="tel:+012020200">0430383697</a>
+                        <a href="tel:+61430383697">0430383697</a>
                       </li>
                       <li>
                         <span>Email</span>
-                        <a href="mailto:support@gmail.com">sukhan@merrycare.com.au</a>
+                        <a href="mailto:sukhan@merrycare.com.au">sukhan@merrycare.com.au</a>
                       </li>
                       <li>
                         <span>After Hours</span>
-                        <a href="tel:+12345678">0433 393 697</a>
+                        <a href="tel:+61433393697">0433 393 697</a>
                       </li>
                     </ul>
                   </div>
