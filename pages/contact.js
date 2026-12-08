@@ -6,8 +6,15 @@ import Layouts from "../src/layouts/Layouts";
 
 const Contact = () => {
   const [success, setSuccess] = React.useState(false);
+  const loadedAt = React.useRef(Date.now());
   const { register, handleSubmit, watch, formState: { errors } } = useForm();
   const onSubmit = data => {
+    // Spam protection: bots fill the hidden "website" field or submit instantly
+    if (data.website || Date.now() - loadedAt.current < 3000) {
+      setSuccess(true);
+      return;
+    }
+    delete data.website;
     emailjs.send('service_0eg6e6w','template_yobu3tq', data, 'ZyAxqRwRquhWQC8JU')
     .then((response) => {
        console.log('SUCCESS!', response.status, response.text);
@@ -162,6 +169,10 @@ const Contact = () => {
                   className="contact-form"
                 >
                   <div className="row">
+                    <div style={{ position: "absolute", left: "-10000px" }} aria-hidden="true">
+                      <label htmlFor="website">Leave this field empty</label>
+                      <input type="text" id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
+                    </div>
                     <div className="col-md-6">
                       <div className="input-field">
                         <label htmlFor="name">Your Full Name</label>
