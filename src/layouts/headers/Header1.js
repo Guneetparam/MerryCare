@@ -158,6 +158,9 @@ const Header1 = ({ headerTopbar, position }) => {
                 <li>
                   <Link href="/contact">Contact</Link>
                 </li>
+                <li>
+                  <Link href="/referral">Referral</Link>
+                </li>
               </ul>
             </nav>
           </div>
