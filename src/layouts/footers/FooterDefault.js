@@ -32,15 +32,15 @@ const FooterDefault = ({ noNewsletters }) => {
                       </a>
                     </li>
                     <li>
-                      <a href="mailto:merrycareservices@gmail.com">
+                      <a href="mailto:sukhan@merrycare.com.au">
                         <i className="far fa-envelope" />
                         sukhan@merrycare.com.au
                       </a>
                     </li>
                     <li>
-                      <a href="tel:01267899">
+                      <a href="tel:+61430383697">
                         <i className="far fa-phone" />
-                        0430383697
+                        0430 383 697
                       </a>
                     </li>
                   </ul>
