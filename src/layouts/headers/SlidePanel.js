@@ -29,16 +29,13 @@ const SlidePanel = ({ sidebarTrigger, setSidebarTrigger }) => {
             </li>
             <li>
               <i className="far fa-envelope-open" />
-              <a href="mailto:support@qolle.com">sukhan@merrycare.com.au</a>
-{/*               <a href="mailto:info@qolle.com">info@seeva.com</a>
- */}            </li>
+              <a href="mailto:sukhan@merrycare.com.au">sukhan@merrycare.com.au</a>
+            </li>
             <li>
               <i className="far fa-phone" />
-              <a href="tel:+01234567899">0430 38 36 97</a>
+              <a href="tel:+61430383697">0430 383 697</a>
               <br />
-              <a href="tel:+8563214">0433 393 697</a>
-              <br />
-              <a href="tel:+8563214">043 038 3697</a>
+              <a href="tel:+61433393697">0433 393 697</a>
 
             </li>
           </ul>
