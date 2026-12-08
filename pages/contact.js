@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import emailjs from '@emailjs/browser';
 import PageBanner from "../src/components/PageBanner";
@@ -15,6 +16,7 @@ const Contact = () => {
       return;
     }
     delete data.website;
+    data.consent = "Yes";
     emailjs.send('service_0eg6e6w','template_yobu3tq', data, 'ZyAxqRwRquhWQC8JU')
     .then((response) => {
        console.log('SUCCESS!', response.status, response.text);
@@ -230,6 +232,18 @@ const Contact = () => {
                           required
                           {...register("message")}
                         />
+                      </div>
+                    </div>
+                    <div className="col-12">
+                      <div className="input-field mb-30">
+                        <label htmlFor="consent" style={{ display: "flex", gap: "10px", alignItems: "flex-start", fontWeight: "normal" }}>
+                          <input type="checkbox" id="consent" required style={{ width: "auto", height: "auto", marginTop: "5px" }} {...register("consent", { required: true })} />
+                          <span>
+                            I agree to Merry Care Services collecting my information, including any health or
+                            disability details I include, to respond to my enquiry, as described in the{" "}
+                            <Link href="/privacy"><a>Privacy Policy</a></Link>.
+                          </span>
+                        </label>
                       </div>
                     </div>
                     <div className="col-12">
