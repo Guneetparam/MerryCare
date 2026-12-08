@@ -66,8 +66,11 @@ const MobileMenu = ({ mobileTrigger, setMobileTrigger }) => {
                 <Shop />
               </ul>
             </li>
-            <li className="active">
+            <li>
               <Link href="/contact">Contact</Link>
+            </li>
+            <li>
+              <Link href="/referral">Referral</Link>
             </li>
           </ul>
         </nav>
