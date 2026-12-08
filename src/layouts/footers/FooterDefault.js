@@ -102,7 +102,7 @@ const FooterDefault = ({ noNewsletters }) => {
           </div>
           <div className="copyright-area">
             <p>
-              © 2026 <a href="/">Merry Care Services</a>. All Rights Reserved ·{" "}
+              © 2026 Merry Care Services. All Rights Reserved ·{" "}
               <Link href="/privacy">
                 <a>Privacy Policy</a>
               </Link>
