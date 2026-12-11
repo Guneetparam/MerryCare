@@ -17,7 +17,9 @@ const FooterDefault = ({ noNewsletters }) => {
                   <div className="footer-logo">
                     <img
                       src="assets/img/logo-transparent.png"
-                      alt="Merrycare"
+                      alt="Merry Care"
+                      width="125"
+                      height="125"
                     />
                   </div>
                   <p>
