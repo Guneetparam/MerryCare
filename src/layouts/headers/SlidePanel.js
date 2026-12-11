@@ -10,7 +10,7 @@ const SlidePanel = ({ sidebarTrigger, setSidebarTrigger }) => {
       <div className="panel-overlay" onClick={() => setSidebarTrigger()} />
       <div className="panel-inner">
         <div className="canvas-logo">
-          <img src="assets/img/logo.png" alt="" />
+          <img src="assets/img/logo.png" alt="Merry Care" width="125" height="125" />
         </div>
         <div className="about-us">
           <h5 className="canvas-widget-title">About Us</h5>
