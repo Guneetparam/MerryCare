@@ -106,6 +106,7 @@ const Referral = () => {
     const params = {
       name: "NEW REFERRAL – " + who + (data.urgent === "Yes" ? " (URGENT)" : ""),
       email: data.referrerEmail || "",
+      greet: data.referrerName && data.referrerName.trim() ? " " + data.referrerName.trim() : "",
       phone: data.referrerPhone || data.participantContact || "",
       time: "",
       message: "NEW PARTICIPANT REFERRAL (website form)\n\n" + lines.join("\n"),
