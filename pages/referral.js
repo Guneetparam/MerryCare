@@ -70,35 +70,21 @@ const Choice = ({ reg, watch, name, label, options, multi = false, other = false
 };
 
 const LABELS = {
-  referralDate: "Date of referral", referralSource: "Referral source / organisation", referrerName: "Referrer name",
-  referrerRole: "Role / relationship to participant", referrerPhone: "Referrer phone", referrerEmail: "Referrer email",
-  contactMethod: "Preferred contact method", contactMethodOther: "Preferred contact (other)", referrerConsent: "Referrer has consent from participant/guardian",
-  participantName: "Participant full name", preferredName: "Preferred name / pronouns", dob: "Date of birth", gender: "Gender", genderOther: "Gender (other)",
-  address: "Address", participantPhone: "Participant phone", participantEmail: "Participant email", language: "Primary language",
-  interpreter: "Interpreter required", diagnosis: "Disability / primary diagnosis", otherDiagnoses: "Other diagnoses / comorbidities",
-  accommodation: "Current accommodation", accommodationOther: "Accommodation (other)",
-  ndisNumber: "NDIS number", planStart: "Plan start date", planEnd: "Plan end date", planManagement: "Plan management",
-  planManager: "Plan manager name & contact", budgetLines: "Plan budget lines to use", urgent: "Seeking short-term / urgent supports", urgency: "Urgency details",
-  services: "Requested supports", servicesOther: "Requested supports (other)", goals: "Participant goals / reason for referral",
-  medical: "Medical conditions / allergies / medications", mobility: "Mobility / aids used", behaviours: "Behaviours of concern / triggers",
-  risks: "Known risks", plans: "Existing plans", plansOther: "Existing plans (other)",
-  communication: "Communication style / requirements", sensory: "Sensory needs / environmental triggers", cultural: "Cultural / religious considerations",
-  genderMatched: "Require gender-matched staff", currentProviders: "Current provider(s)", supportCoordinator: "Support coordinator name & contact",
-  allied: "Key allied health professionals", attachments: "Documents available", attachmentsOther: "Documents available (other)",
-  emergencyName: "Emergency contact name", emergencyRelationship: "Emergency contact relationship", emergencyPhone: "Emergency contact phone",
-  guardianName: "Participant / guardian name", guardianRelationship: "Relationship to participant", consentSignature: "Typed signature (consent)",
+  referrerName: "Referrer name", referrerRole: "Organisation / relationship to participant",
+  referrerPhone: "Referrer phone", referrerEmail: "Referrer email",
+  participantName: "Participant full name", dob: "Date of birth", participantContact: "Participant phone / email",
+  suburb: "Suburb", ndisNumber: "NDIS number", planManagement: "Plan managed by",
+  services: "Services needed", servicesOther: "Services needed (other)", urgent: "Urgent", notes: "Notes (goals, health, risks)",
 };
 
 const Referral = () => {
   const [status, setStatus] = React.useState("");
   const [sending, setSending] = React.useState(false);
   const loadedAt = React.useRef(Date.now());
-  const { register, handleSubmit, watch } = useForm({ defaultValues: { referralDate: new Date().toISOString().slice(0, 10) } });
+  const { register, handleSubmit, watch } = useForm();
   const p = { reg: register, watch };
   const all = watch();
-  const filled = Object.keys(LABELS).filter((k) => (Array.isArray(all[k]) ? all[k].length : all[k] && String(all[k]).trim())).length;
-  const pct = Math.min(100, Math.round((filled / 30) * 100));
-  const hasContact = [all.referrerPhone, all.referrerEmail, all.participantPhone, all.participantEmail].some((v) => v && String(v).trim());
+  const hasContact = [all.referrerPhone, all.referrerEmail, all.participantContact].some((v) => v && String(v).trim());
 
   const onSubmit = (data) => {
     if (!hasContact) {
@@ -118,10 +104,10 @@ const Referral = () => {
       .filter(Boolean);
     const who = data.participantName || data.referrerName || "Not given";
     const params = {
-      name: "NEW REFERRAL – " + who,
-      email: data.referrerEmail || data.participantEmail || "",
-      phone: data.referrerPhone || data.participantPhone || "",
-      time: data.contactMethod || "",
+      name: "NEW REFERRAL – " + who + (data.urgent === "Yes" ? " (URGENT)" : ""),
+      email: data.referrerEmail || "",
+      phone: data.referrerPhone || data.participantContact || "",
+      time: "",
       message: "NEW PARTICIPANT REFERRAL (website form)\n\n" + lines.join("\n"),
       consent: "Yes",
     };
@@ -151,32 +137,19 @@ const Referral = () => {
                   <div style={{ fontSize: "60px", color: BRAND }}>✓</div>
                   <h2 className="mb-20">Thank you, we have received your referral.</h2>
                   <p>
-                    Our team will contact you within 1 to 2 business days. If you have documents to share, please
-                    email them to <a href="mailto:sukhan@merrycare.com.au">sukhan@merrycare.com.au</a> with the
-                    participant name in the subject. For urgent referrals, call <a href="tel:+61430383697">0430 383 697</a>.
+                    Our team will contact you within 1 to 2 business days. To share documents such as the NDIS plan,
+                    email them to <a href="mailto:sukhan@merrycare.com.au">sukhan@merrycare.com.au</a>. For urgent
+                    referrals, call <a href="tel:+61430383697">0430 383 697</a>.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="contact-form">
                   <div className="mb-40 text-center">
-                    <h2 className="mb-15">Merry Care Services Pty Ltd – Participant Referral Form</h2>
+                    <h2 className="mb-15">Make a Referral</h2>
                     <p>
-                      Email: <a href="mailto:sukhan@merrycare.com.au">sukhan@merrycare.com.au</a> | Phone:{" "}
-                      <a href="tel:+61430383697">0430 383 697</a> | ABN: 98 643 229 743
+                      Takes about 2 minutes. Participants, families and professionals are all welcome. Prefer to talk?
+                      Call <a href="tel:+61430383697">0430 383 697</a>.
                     </p>
-                    <p style={{ marginTop: "10px" }}>
-                      Participants, families and professionals can all use this form. Fill in as much as you know.
-                    </p>
-                  </div>
-
-                  <div style={{ position: "sticky", top: "125px", zIndex: 5, background: "#fff", padding: "10px 0", marginBottom: "30px" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "14px", marginBottom: "6px" }}>
-                      <span>{hasContact ? "✓ Contact details added, you can submit any time" : "Add a phone number or email to submit"}</span>
-                      <span>{pct}% complete</span>
-                    </div>
-                    <div style={{ height: "8px", background: "#e6e6f2", borderRadius: "4px" }}>
-                      <div style={{ height: "8px", width: pct + "%", background: BRAND, borderRadius: "4px", transition: "width .3s" }} />
-                    </div>
                   </div>
 
                   <div style={{ position: "absolute", left: "-10000px" }} aria-hidden="true">
@@ -184,125 +157,50 @@ const Referral = () => {
                     <input type="text" id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
                   </div>
 
-                  <Section num={1} title="Referral information">
-                    <Text reg={register} name="referralDate" label="Date of referral" type="date" />
-                    <Text reg={register} name="referralSource" label="Referral source / organisation" />
-                    <Text reg={register} name="referrerName" label="Referrer name" />
-                    <Text reg={register} name="referrerRole" label="Role / relationship to participant" placeholder="e.g. Self, parent, support coordinator" />
+                  <Section num={1} title="Your details">
+                    <Text reg={register} name="referrerName" label="Your name" />
+                    <Text reg={register} name="referrerRole" label="Organisation / relationship to participant" placeholder="e.g. Self, parent, support coordinator" />
                     <Text reg={register} name="referrerPhone" label="Phone" type="tel" />
                     <Text reg={register} name="referrerEmail" label="Email" type="email" />
-                    <Choice {...p} name="contactMethod" label="Preferred contact method" options={["Phone", "Email", "WhatsApp", "Other"]} other />
-                    <Choice {...p} name="referrerConsent" label="Does the referrer have consent from the participant/guardian to refer?" options={["Yes", "No", "I am the participant"]} />
                   </Section>
 
-                  <Section num={2} title="Participant details">
-                    <Text reg={register} name="participantName" label="Participant full name" />
-                    <Text reg={register} name="preferredName" label="Preferred name / pronouns" />
+                  <Section num={2} title="Participant">
+                    <Text reg={register} name="participantName" label="Full name" />
                     <Text reg={register} name="dob" label="Date of birth" type="date" />
-                    <Text reg={register} name="address" label="Address" />
-                    <Text reg={register} name="participantPhone" label="Phone" type="tel" />
-                    <Text reg={register} name="participantEmail" label="Email" type="email" />
-                    <Choice {...p} name="gender" label="Gender" options={["Male", "Female", "Non-binary", "Prefer not to say", "Other"]} other />
-                    <Text reg={register} name="language" label="Primary language" />
-                    <div className="col-md-6">
-                      <Choice {...p} name="interpreter" label="Interpreter required?" options={["Yes", "No"]} />
-                    </div>
-                    <Text reg={register} name="diagnosis" label="Disability / primary diagnosis (brief)" />
-                    <Text reg={register} name="otherDiagnoses" label="Other diagnoses / comorbidities" />
-                    <Choice {...p} name="accommodation" label="Current accommodation type" options={["Own home", "Rented", "Supported accommodation", "Family home", "Other"]} other />
-                  </Section>
-
-                  <Section num={3} title="NDIS / Funding details">
+                    <Text reg={register} name="participantContact" label="Phone / email (if different from yours)" />
+                    <Text reg={register} name="suburb" label="Suburb" />
                     <Text reg={register} name="ndisNumber" label="NDIS number" />
-                    <Text reg={register} name="planManager" label="Plan manager name & contact" />
-                    <Text reg={register} name="planStart" label="Plan start date" type="date" />
-                    <Text reg={register} name="planEnd" label="Plan end date" type="date" />
-                    <Choice {...p} name="planManagement" label="How is the plan managed?" options={["Plan-managed", "Self-managed", "NDIA-managed", "Not sure"]} />
-                    <Text reg={register} name="budgetLines" label="Current plan budget lines to use (if known)" half={false} />
-                    <Choice {...p} name="urgent" label="Is the participant seeking short-term / urgent supports?" options={["Yes", "No"]} />
-                    {all.urgent === "Yes" && <Area reg={register} name="urgency" label="Please describe the urgency" />}
+                    <Choice {...p} name="planManagement" label="Plan managed by" options={["Plan manager", "Self", "NDIA", "Not sure"]} />
                   </Section>
 
-                  <Section num={4} title="Requested support / referral reason">
+                  <Section num={3} title="Support needed">
                     <Choice
                       {...p}
                       name="services"
-                      label="Supports requested (tick all that apply)"
+                      label="Services needed (tick all that apply)"
                       multi
                       other
                       options={[
-                        "Daily Personal Activities",
-                        "Supported Independent Living (SIL) / Live-in supports",
-                        "Community Participation / Community Access",
-                        "Short-term Accommodation / Respite",
-                        "Capacity Building / Skill Development",
-                        "Specialist Support Coordination",
-                        "Nursing / Clinical Supports",
-                        "Transport assistance",
+                        "Daily personal activities",
+                        "SIL / Live-in support",
+                        "Community access",
+                        "Respite",
+                        "Capacity building",
+                        "Support coordination",
+                        "Transport",
                         "Other",
                       ]}
                     />
-                    <Area reg={register} name="goals" label="Summary of participant goals / reason for referral" />
+                    <Choice {...p} name="urgent" label="Is this urgent?" options={["Yes", "No"]} />
+                    <Area reg={register} name="notes" label="Brief notes: goals, health or risks we should know" />
                   </Section>
 
-                  <Section num={5} title="Health, safety & risks">
-                    <Area reg={register} name="medical" label="Medical conditions / allergies / medications" />
-                    <Text reg={register} name="mobility" label="Mobility / aids used" />
-                    <Text reg={register} name="behaviours" label="Behaviours of concern / triggers" />
-                    <Text reg={register} name="risks" label="Known risks (wandering, choking, aggression, falls, etc.)" half={false} />
-                    <Choice {...p} name="plans" label="Existing plans (tick all that apply)" multi other options={["Behaviour Support Plan", "Health Plan", "Epilepsy Plan", "Medication Chart", "Other"]} />
-                  </Section>
-
-                  <Section num={6} title="Communication & support needs">
-                    <Text reg={register} name="communication" label="Communication style / requirements" />
-                    <Text reg={register} name="sensory" label="Sensory needs / environmental triggers" />
-                    <Text reg={register} name="cultural" label="Cultural / religious considerations" />
-                    <Choice {...p} name="genderMatched" label="Require gender-matched staff?" options={["Yes", "No", "Prefer not to say"]} />
-                  </Section>
-
-                  <Section num={7} title="Current support & allied professionals">
-                    <Text reg={register} name="currentProviders" label="Current provider(s)" />
-                    <Text reg={register} name="supportCoordinator" label="Support coordinator name & contact" />
-                    <Area reg={register} name="allied" label="Key allied health professionals (OT, Physio, Speech, Psych, GP)" />
-                    <Choice
-                      {...p}
-                      name="attachments"
-                      label="Documents you can send us (tick all that apply)"
-                      multi
-                      other
-                      options={["NDIS plan copy", "OT report", "Behaviour support plan", "Medication list", "Medical report", "Recent allied health reports", "Consent form", "Other"]}
-                    />
-                    {Array.isArray(all.attachments) && all.attachments.length > 0 && (
-                      <div className="col-12">
-                        <p className="mb-20" style={{ fontSize: "15px" }}>
-                          Please email these to <a href="mailto:sukhan@merrycare.com.au">sukhan@merrycare.com.au</a> with the participant name in the subject line.
-                        </p>
-                      </div>
-                    )}
-                  </Section>
-
-                  <Section num={8} title="Emergency contact">
-                    <Text reg={register} name="emergencyName" label="Name" />
-                    <Text reg={register} name="emergencyRelationship" label="Relationship" />
-                    <Text reg={register} name="emergencyPhone" label="Phone" type="tel" />
-                  </Section>
-
-                  <Section num={9} title="Consent & privacy">
-                    <div className="col-12">
-                      <p className="mb-20">
-                        By typing your name below, you confirm informed consent has been obtained from the participant
-                        (or guardian) for this referral. We handle all information under our{" "}
-                        <Link href="/privacy"><a>Privacy Policy</a></Link>.
-                      </p>
-                    </div>
-                    <Text reg={register} name="guardianName" label="Participant / guardian name" />
-                    <Text reg={register} name="guardianRelationship" label="Relationship to participant" />
-                    <Text reg={register} name="consentSignature" label="Typed signature" placeholder="Type your full name" />
-                  </Section>
-
+                  <p className="mb-20 text-center" style={{ fontSize: "14px" }}>
+                    We handle all information under our <Link href="/privacy"><a>Privacy Policy</a></Link>.
+                  </p>
                   {status === "contact" && !hasContact && (
                     <p className="mb-20 text-center" style={{ color: "#c0392b", fontWeight: 600 }}>
-                      Please enter at least one phone number or email address (section 1 or 2) so we can contact you.
+                      Please enter a phone number or email address so we can contact you.
                     </p>
                   )}
                   {status === "error" && (
