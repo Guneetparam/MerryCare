@@ -17,7 +17,7 @@ const Contact = () => {
     }
     delete data.website;
     data.consent = "Yes";
-    emailjs.send('service_0eg6e6w','template_yobu3tq', data, 'ZyAxqRwRquhWQC8JU')
+    emailjs.send('service_tjss1xi','template_yobu3tq', data, 'ZyAxqRwRquhWQC8JU')
     .then((response) => {
        console.log('SUCCESS!', response.status, response.text);
        setSuccess(true);
