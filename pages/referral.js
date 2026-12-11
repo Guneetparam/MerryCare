@@ -5,7 +5,7 @@ import emailjs from "@emailjs/browser";
 import PageBanner from "../src/components/PageBanner";
 import Layouts from "../src/layouts/Layouts";
 
-const SERVICE_ID = 'service_0eg6e6w';
+const SERVICE_ID = 'service_tjss1xi';
 const TEMPLATE_ID = 'template_yobu3tq';
 const PUBLIC_KEY = 'ZyAxqRwRquhWQC8JU';
 
