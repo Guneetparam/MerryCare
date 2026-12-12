@@ -53,20 +53,6 @@ const MobileMenu = ({ mobileTrigger, setMobileTrigger }) => {
               </ul>
             </li>
             <li>
-              <a href="#">
-                Shop
-                <span
-                  className="dd-trigger"
-                  onClick={() => activeMenuSet("shop")}
-                >
-                  <i className="fas fa-angle-down" />
-                </span>
-              </a>
-              <ul className="sub-menu" style={activeLi("shop")}>
-                <Shop />
-              </ul>
-            </li>
-            <li>
               <Link href="/contact">Contact</Link>
             </li>
             <li>
