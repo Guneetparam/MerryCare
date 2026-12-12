@@ -187,7 +187,6 @@ const Referral = () => {
                         "Community access",
                         "Respite",
                         "Capacity building",
-                        "Support coordination",
                         "Transport",
                         "Other",
                       ]}

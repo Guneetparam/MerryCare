@@ -15,7 +15,7 @@ const FAQS = [
   },
   {
     q: "What services do you provide?",
-    a: "Personal care, Supported Independent Living and shared living support, community participation and group programs, life skills development, transport assistance and household tasks. We are also registered for support coordination, community nursing care and early childhood supports.",
+    a: "Personal care, Supported Independent Living and shared living support, community participation and group programs, life skills development, transport assistance and household tasks. We are also registered for community nursing care and early childhood supports.",
   },
   {
     q: "Can you support me if my plan is self-managed or plan-managed?",
