@@ -168,6 +168,7 @@ export const services = [
       "Travel to medical and therapy appointments",
       "Travel to work, school, TAFE or university",
       "Trips to the shops, community activities and social events",
+      "A wheelchair accessible vehicle for trips that need one",
       "A support worker to travel with you when needed",
       "Help to learn to use public transport safely",
     ],
@@ -182,7 +183,7 @@ export const services = [
       },
       {
         q: "Do you have wheelchair accessible vehicles?",
-        a: "Please ask us when you enquire. We will tell you what is available for your trip and suggest options if we cannot help.",
+        a: "Yes. We have a wheelchair accessible vehicle. Let us know when you enquire and we will check it is available for your trip.",
       },
     ],
   },
@@ -230,7 +231,6 @@ export const registrationGroups = [
   "Assistance with life stage transition",
   "Assistance with travel and transport",
   "Household tasks",
-  "Support coordination",
   "Community nursing care",
   "Early childhood supports",
 ];
