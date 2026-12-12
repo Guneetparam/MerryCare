@@ -16,7 +16,7 @@ const FooterDefault = ({ noNewsletters }) => {
                 <div className="widget text-widget">
                   <div className="footer-logo">
                     <img
-                      src="assets/img/logo-transparent.png"
+                      src="/assets/img/logo-transparent.png"
                       alt="Merry Care"
                       width="125"
                       height="125"
@@ -56,10 +56,25 @@ const FooterDefault = ({ noNewsletters }) => {
                         <h4 className="widget-title">Popular Links</h4>
                         <ul className="nav-links">
                           <li>
-                            <a href="#">Services</a>
+                            <Link href="/service">NDIS Services</Link>
                           </li>
                           <li>
-                            <a href="#">Programs</a>
+                            <Link href="/services/personal-care">Personal Care</Link>
+                          </li>
+                          <li>
+                            <Link href="/services/supported-independent-living">Supported Independent Living</Link>
+                          </li>
+                          <li>
+                            <Link href="/services/community-participation">Community Participation</Link>
+                          </li>
+                          <li>
+                            <Link href="/service-two">Programs</Link>
+                          </li>
+                          <li>
+                            <Link href="/areas-we-serve">Areas We Serve</Link>
+                          </li>
+                          <li>
+                            <Link href="/faq">FAQ</Link>
                           </li>
                           <li>
                             <Link href="/about">About us</Link>
