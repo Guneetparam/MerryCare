@@ -143,19 +143,6 @@ const Header1 = ({ headerTopbar, position }) => {
                   </ul>
                 </li>
                 <li>
-                  <Link href="#">
-                    <a>
-                      Shop
-                      <span className="dd-trigger">
-                        <i className="far fa-plus" />
-                      </span>
-                    </a>
-                  </Link>
-                  <ul className="sub-menu">
-                    <Shop />
-                  </ul>
-                </li>
-                <li>
                   <Link href="/contact">Contact</Link>
                 </li>
                 <li>
