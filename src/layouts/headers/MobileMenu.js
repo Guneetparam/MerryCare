@@ -17,19 +17,24 @@ const MobileMenu = ({ mobileTrigger, setMobileTrigger }) => {
       <div className="panel-overlay" onClick={() => setMobileTrigger()} />
       <div className="panel-inner">
         <div className="panel-logo">
-          <img src="assets/img/logo.png" alt="Merry Care" width="125" height="125" />
+          <img src="/assets/img/logo.png" alt="Merry Care" width="125" height="125" />
         </div>
         <nav className="mobile-menu">
           <ul className="primary-menu">
             <li className="active">
-              <a href="#">Home</a>
+              <Link href="/">Home</Link>
             </li>
             <li>
               <Link href="/about">About</Link>
             </li>
             <li>
               <Link href="/service">Services</Link>
-              
+            </li>
+            <li>
+              <Link href="/areas-we-serve">Areas We Serve</Link>
+            </li>
+            <li>
+              <Link href="/faq">FAQ</Link>
             </li>
             <li>
               <Link href="/service-two">

@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { Blog, Doctor, Home, Pages, Services, Shop } from "./Menu";
 import MobileMenu from "./MobileMenu";
 import SlidePanel from "./SlidePanel";
+import { services } from "../../data/services";
 
 const Header1 = ({ headerTopbar, position }) => {
   const [sidebarTrigger, setSidebarTrigger] = useState(false);
@@ -71,7 +72,7 @@ const Header1 = ({ headerTopbar, position }) => {
           <div className="header-left">
             <div className="site-logo">
               <Link href="/">
-                <img src="assets/img/logo.png" alt="Merry Care" width="125" height="125" />
+                <img src="/assets/img/logo.png" alt="Merry Care" width="125" height="125" />
               </Link>
             </div>
             <nav className="site-menu menu-gap-left d-none d-xl-block">
@@ -90,31 +91,30 @@ const Header1 = ({ headerTopbar, position }) => {
                   </ul> */}
                 </li>
                 <li>
-                  <Link href="about">About</Link>
+                  <Link href="/about">About</Link>
                 </li>
                 <li>
                   <Link href="/service">
-                    Services
-                    {/*  <span className="dd-trigger">
-                      <i className="far fa-plus" />
-                    </span> */}
+                    <a>
+                      Services
+                      <span className="dd-trigger">
+                        <i className="far fa-plus" />
+                      </span>
+                    </a>
                   </Link>
-                  {/* <ul className="sub-menu">
+                  <ul className="sub-menu">
+                    {services.map((s) => (
+                      <li key={s.slug}>
+                        <Link href={`/services/${s.slug}`}>{s.name}</Link>
+                      </li>
+                    ))}
                     <li>
-                      <Link href="/service">
-                        <a>
-                          Services
-                          <span className="dd-trigger">
-                            <i className="far fa-plus" />
-                          </span>
-                        </a>
-                      </Link>
-                      <ul className="sub-menu">
-                        <Services />
-                      </ul>
+                      <Link href="/areas-we-serve">Areas We Serve</Link>
                     </li>
-                    <Pages />
-                  </ul> */}
+                    <li>
+                      <Link href="/faq">FAQ</Link>
+                    </li>
+                  </ul>
                 </li>
                 <li>
                   <Link href="/service-two">
@@ -130,7 +130,7 @@ const Header1 = ({ headerTopbar, position }) => {
                   </ul> */}
                 </li>
                 <li>
-                  <Link href="blog-standard">
+                  <Link href="/blog-standard">
                     <a>
                       Blog
                       <span className="dd-trigger">
