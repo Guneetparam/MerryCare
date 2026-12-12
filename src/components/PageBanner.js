@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 const PageBanner = ({ bgnone, pageName, title }) => {
@@ -6,7 +7,7 @@ const PageBanner = ({ bgnone, pageName, title }) => {
       className={`page-title-area ${bgnone ? "" : " page-title-bg"}`}
       style={{
         backgroundImage: !bgnone
-          ? "url(assets/img/section-bg/page-title.jpg)"
+          ? "url(/assets/img/section-bg/page-title.jpg)"
           : "",
       }}
     >
@@ -14,7 +15,7 @@ const PageBanner = ({ bgnone, pageName, title }) => {
         <h1 className="page-title">{title}</h1>
         <ul className="breadcrumb-nav">
           <li>
-            <a href="#">Home</a>
+            <Link href="/">Home</Link>
           </li>
           <li>
             <i className="fas fa-angle-right" />
