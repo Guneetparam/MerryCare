@@ -28,9 +28,9 @@ const FooterDefault = ({ noNewsletters }) => {
                   </p>
                   <ul className="contact-list">
                     <li>
-                      <a href="https://goo.gl/maps/inpkL6wUZqMR3opX7">
+                      <a href="https://www.google.com/maps/place/Glen+Waverley+VIC">
                         <i className="far fa-map-marker-alt" />
-                        21 Nottingham Street, Glen Waverley VIC-3150
+                        Glen Waverley, Victoria
                       </a>
                     </li>
                     <li>
