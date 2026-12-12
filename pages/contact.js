@@ -45,8 +45,7 @@ const Contact = () => {
                       <i className="fal fa-map-marker-alt" /> Address
                     </h3>
                     <p>
-                      21 Nottingham Street, <br />
-                      Glen Waverley,3150
+                      Glen Waverley, Victoria
                     </p>
                   </div>
                   <div className="single-contact-info">
@@ -156,7 +155,7 @@ const Contact = () => {
       {/*====== Contact Form Start ======*/}
       <section className="contact-form-area">
         <div className="contact-map">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.5323113521504!2d145.149040515255!3d-37.894618779737726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad63fe28723b081%3A0x7388de10a5482e8f!2s22%20Chivers%20Ave%2C%20Glen%20Waverley%20VIC%203150!5e0!3m2!1sen!2sau!4v1677930371374!5m2!1sen!2sau" loading="lazy" />
+        <iframe src="https://www.google.com/maps?q=Glen+Waverley+VIC&output=embed" loading="lazy" />
         </div>
         <div className="section-gap">
           <div className="container">
