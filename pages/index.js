@@ -35,7 +35,7 @@ const Index = () => {
               </div>
               <div className="col-lg-7">
                 <div className="hero-img wow fadeInUp" data-wow-delay="0.3s">
-                  <img src="assets/img/hero-img/hero-img.png" alt="Hero" />
+                  <img src="/assets/img/hero-img/hero-img.webp" alt="Two smiling young people showing paint-covered hands during an art activity" width="1400" height="934" style={{ height: "auto" }} />
                 </div>
               </div>
             </div>
