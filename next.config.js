@@ -11,7 +11,6 @@ const gone = [
   "/shop",
   "/product-details",
   "/gallery",
-  "/faq",
 ];
 
 const nextConfig = {
