@@ -1,180 +1,124 @@
+import Head from "next/head";
 import Link from "next/link";
 import React from "react";
 import PageBanner from "../src/components/PageBanner";
-import ChooseDoctor from "../src/components/select/ChooseDoctor";
-import ServicesCategory from "../src/components/select/ServicesCategory";
 import Layouts from "../src/layouts/Layouts";
+import { areas, registrationGroups, services } from "../src/data/services";
+
+const SITE = "https://www.merrycare.com.au";
 
 const Service = () => {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "NDIS services from Merry Care Services",
+    itemListElement: services.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: s.name,
+      url: `${SITE}/services/${s.slug}`,
+    })),
+  };
+
   return (
     <Layouts footer="default">
-      <PageBanner title={"Our Services"} pageName="Services" />
-      <section className="services-area section-gap-top-less bg-color-grey">
+      <Head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      </Head>
+      <PageBanner title={"Our NDIS Services"} pageName="Services" />
+      <section className="section-gap-top-less">
         <div className="container">
-          <div className="row justify-content-center service-loop">
-            <div className="col-lg-4 col-md-6 col-sm-8">
-              <div className="fancy-content-box-two no-shadow mt-30">
-                <div className="thumbnail">
-                  <img src="assets/img/iconic-box/05.jpg" alt="Image" />
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-8">
-              <div className="fancy-content-box-two no-shadow mt-30">
-                <div className="thumbnail">
-                  <img src="assets/img/iconic-box/06.jpg" alt="Image" />
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-8">
-              <div className="fancy-content-box-two no-shadow mt-30">
-                <div className="thumbnail">
-                  <img src="assets/img/iconic-box/07.jpg" alt="Image" />
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-8">
-              <div className="fancy-content-box-two no-shadow mt-30">
-                <div className="thumbnail">
-                  <img src="assets/img/iconic-box/08.jpg" alt="Image" />
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-8">
-              <div className="fancy-content-box-two no-shadow mt-30">
-                <div className="thumbnail">
-                  <img src="assets/img/iconic-box/09.jpg" alt="Image" />
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-4 col-md-6 col-sm-8">
-              <div className="fancy-content-box-two no-shadow mt-30">
-                <div className="thumbnail">
-                  <img src="assets/img/iconic-box/10.jpg" alt="Image" />
-                </div>
-              </div>
+          <div className="row justify-content-center">
+            <div className="col-lg-10 text-center pt-60">
+              <p style={{ fontSize: 18 }}>
+                Merry Care Services is a registered NDIS provider based in Glen Waverley. We support
+                children, teenagers and adults with disability across Monash and Melbourne&apos;s south
+                east, at home and in the community. Choose a service below to learn more.
+              </p>
             </div>
           </div>
         </div>
       </section>
-      {/* <!--====== Service Area End ======--> */}
-
-      {/* <!--====== Appointment Section Start ======--> */}
-     {/*  <section className="appointment-section">
-        <div className="appointment-form-three bg-color-secondary">
-          <div
-            className="appointment-image"
-            style={{ backgroundImage: "url(assets/img/appointment/04.jpg)" }}
-          ></div>
-          <div className="form-wrap">
-            <div className="section-heading text-center heading-white mb-60">
-              <span className="tagline">Make an Appointment</span>
-              <h2 className="title">
-                Fill-up The From to Get Our Medical Services{" "}
-              </h2>
-            </div>
-            <form onSubmit={(e) => e.preventDefault()} action="#">
-              <div className="row">
-                <div className="col-sm-6">
-                  <div className="input-field">
-                    <input type="text" placeholder="Your Full Name" />
-                  </div>
-                </div>
-                <div className="col-sm-6">
-                  <div className="input-field">
-                    <input type="email" placeholder="Email Address" />
-                  </div>
-                </div>
-                <div className="col-sm-6">
-                  <div className="input-field">
-                    <ChooseDoctor />
-                  </div>
-                </div>
-                <div className="col-sm-6">
-                  <div className="input-field">
-                    <ServicesCategory />
-                  </div>
-                </div>
-                <div className="col-sm-6">
-                  <div className="input-field">
-                    <input type="date" />
-                  </div>
-                </div>
-                <div className="col-sm-6">
-                  <div className="input-field">
-                    <input type="text" placeholder="Phone Number" />
-                  </div>
-                </div>
-                <div className="col-sm-12">
-                  <div className="input-field">
-                    <button
-                      type="submit"
-                      className="template-btn template-btn-primary"
-                    >
-                      Make an Appointment <i className="far fa-plus"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section> */}
-      {/* <!--====== Appointment Section End ======--> */}
-
-      {/* <!--====== Feature Section Start ======--> */}
-     {/*  <section className="feature-section section-gap">
+      <section className="services-area section-gap-top-less bg-color-grey">
         <div className="container">
-          <div className="row align-items-center justify-content-center">
-            <div className="col-xl-7 col-lg-6 order-lg-last">
-              <div className="feature-img text-center text-lg-right">
-                <img src="assets/img/section-img/feature-img.jpg" alt="Image" />
+          <div className="row justify-content-center service-loop">
+            {services.map((s) => (
+              <div key={s.slug} className="col-lg-4 col-md-6 col-sm-8">
+                <div className="mt-30 mb-30" style={{ background: "#fff", borderRadius: 8, overflow: "hidden", height: "100%" }}>
+                  <Link href={`/services/${s.slug}`}>
+                    <a>
+                      <img
+                        src={s.image}
+                        alt={s.imageAlt}
+                        width="400"
+                        height="400"
+                        loading="lazy"
+                        style={{ width: "100%", height: "auto" }}
+                      />
+                    </a>
+                  </Link>
+                  <div className="p-4">
+                    <h2 className="mb-10" style={{ fontSize: 22 }}>
+                      <Link href={`/services/${s.slug}`}><a>{s.name}</a></Link>
+                    </h2>
+                    <p className="mb-15">{s.short}</p>
+                    <Link href={`/services/${s.slug}`}>
+                      <a>Learn more <i className="far fa-angle-right" /></a>
+                    </Link>
+                  </div>
+                </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section-gap">
+        <div className="container">
+          <div className="row justify-content-between">
+            <div className="col-lg-6 mb-40">
+              <h2 className="mb-20" style={{ fontSize: 28 }}>Registered with the NDIS Commission</h2>
+              <p className="mb-20">
+                We are approved by the NDIS Quality and Safeguards Commission for these supports:
+              </p>
+              <ul style={{ listStyle: "disc", paddingLeft: 22 }}>
+                {registrationGroups.map((g) => (
+                  <li key={g} className="mb-5">{g}</li>
+                ))}
+              </ul>
+              <p className="mt-20">
+                You can check our registration on the{" "}
+                <a
+                  href="https://www.ndiscommission.gov.au/provider-registration/merry-care-services-pty-ltd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  NDIS Commission provider register
+                </a>.
+              </p>
             </div>
-            <div className="col-xl-5 col-lg-6 col-md-10">
-              <div className="feature-text mt-md-50">
-                <div className="section-heading mb-30">
-                  <span className="tagline">How Can We Help</span>
-                  <h2 className="title">
-                    Flexible & Responsive to Changing Needs
-                  </h2>
-                </div>
-                <p>
-                  Sed ut perspiciatis unde omnis iste natus error voluptatem
-                  accusantium doloremque laudantium totam rem aperieaqueys epsa
-                  quae abillo inventore veritatis et quase
-                </p>
-                <div className="row">
-                  <div className="col-lg-5 col-sm-6">
-                    <div
-                      className="simple-icon mt-40 wow fadeInUp"
-                      data-wow-delay="0.3s"
-                    >
-                      <div className="icon">
-                        <i className="flaticon-stethoscope"></i>
-                      </div>
-                      <h4 className="title">Professional Doctors</h4>
-                      <p>Sed perspiciatis unde omnis natus error</p>
-                    </div>
-                  </div>
-                  <div className="col-lg-5 col-sm-6">
-                    <div
-                      className="simple-icon mt-40 wow fadeInUp"
-                      data-wow-delay="0.4s"
-                    >
-                      <div className="icon">
-                        <i className="flaticon-checkup"></i>
-                      </div>
-                      <h4 className="title">Very Friendly Environment</h4>
-                      <p>Sed perspiciatis unde omnis natus error</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="col-lg-5 mb-40">
+              <h2 className="mb-20" style={{ fontSize: 28 }}>Where we work</h2>
+              <p className="mb-20">
+                We support participants in {areas.slice(0, -1).join(", ")} and {areas[areas.length - 1]}.
+              </p>
+              <p className="mb-30">
+                <Link href="/areas-we-serve"><a>See all the areas we serve</a></Link>
+              </p>
+              <h2 className="mb-20" style={{ fontSize: 28 }}>Get started</h2>
+              <p className="mb-20">
+                Call <a href="tel:+61430383697">0430 383 697</a> (Monday to Saturday, 8am to 7pm) or send
+                us a referral and we will get back to you.
+              </p>
+              <Link href="/referral">
+                <a className="template-btn template-btn-primary">Make a referral</a>
+              </Link>
             </div>
           </div>
         </div>
-      </section> */}
+      </section>
     </Layouts>
   );
 };

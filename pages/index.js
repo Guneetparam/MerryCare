@@ -3,6 +3,7 @@ import React from "react";
 import Slider from "react-slick";
 import Counter from "../src/components/Counter";
 import Layouts from "../src/layouts/Layouts";
+import { services } from "../src/data/services";
 import { testimonialOne } from "../src/sliderProps";
 
 const Index = () => {
@@ -117,6 +118,32 @@ const Index = () => {
           </div>
         </section>
         {/*====== Why Choose Section End ======*/}
+        {/*====== Services Links Start ======*/}
+        <section className="section-gap-top-less">
+          <div className="container">
+            <div className="section-heading text-center mb-40">
+              <span className="tagline">Registered NDIS Provider in Glen Waverley</span>
+              <h2 className="title">Our NDIS Services</h2>
+            </div>
+            <div className="row justify-content-center">
+              {services.map((s) => (
+                <div key={s.slug} className="col-lg-4 col-md-6 mb-30">
+                  <div className="p-4" style={{ background: "#f5f6fa", borderRadius: 8, height: "100%" }}>
+                    <h3 className="mb-10" style={{ fontSize: 20 }}>
+                      <Link href={`/services/${s.slug}`}><a>{s.name}</a></Link>
+                    </h3>
+                    <p className="mb-0">{s.short}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="text-center mt-10">
+              Supporting participants across <Link href="/areas-we-serve"><a>Glen Waverley and the City of Monash</a></Link>.
+              Questions? See our <Link href="/faq"><a>FAQ</a></Link>.
+            </p>
+          </div>
+        </section>
+        {/*====== Services Links End ======*/}
         {/*====== About Section Start ======*/}
         <section className="about-section section-gap">
           <div className="container">

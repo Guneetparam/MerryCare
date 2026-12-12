@@ -1,344 +1,93 @@
-import React, { useState } from "react";
-import { Accordion } from "react-bootstrap";
+import Head from "next/head";
+import Link from "next/link";
+import React from "react";
 import PageBanner from "../src/components/PageBanner";
-import VideoPopup from "../src/components/VideoPopup";
 import Layouts from "../src/layouts/Layouts";
 
+const FAQS = [
+  {
+    q: "Is Merry Care Services a registered NDIS provider?",
+    a: "Yes. Merry Care Services Pty Ltd is registered with the NDIS Quality and Safeguards Commission. You can check our registration on the NDIS Commission provider register.",
+  },
+  {
+    q: "Which areas do you cover?",
+    a: "We are based in Glen Waverley and support participants across the City of Monash and nearby suburbs, including Mount Waverley, Wheelers Hill, Mulgrave, Notting Hill, Clayton, Oakleigh, Ashwood, Burwood East and Vermont South.",
+  },
+  {
+    q: "What services do you provide?",
+    a: "Personal care, Supported Independent Living and shared living support, community participation and group programs, life skills development, transport assistance and household tasks. We are also registered for support coordination, community nursing care and early childhood supports.",
+  },
+  {
+    q: "Can you support me if my plan is self-managed or plan-managed?",
+    a: "Yes. As a registered provider we can support participants whose plans are NDIA-managed, plan-managed or self-managed.",
+  },
+  {
+    q: "How much do your services cost?",
+    a: "Our prices follow the NDIS Pricing Arrangements and Price Limits. We will explain the costs for your support before you sign a service agreement, and there are no hidden fees.",
+  },
+  {
+    q: "How do I start with Merry Care Services?",
+    a: "Call us on 0430 383 697 or send a referral through our website. We will talk with you about your goals, put together a service agreement and introduce your support workers.",
+  },
+  {
+    q: "Can a support coordinator or plan manager make the referral?",
+    a: "Yes. Families, carers, support coordinators, plan managers and participants themselves can all make a referral.",
+  },
+  {
+    q: "What are your hours?",
+    a: "Our office is open Monday to Saturday, 8am to 7pm. Support shifts can be arranged outside these hours, including early mornings, evenings and overnight where funded.",
+  },
+  {
+    q: "Can I choose my support workers?",
+    a: "Yes. We match you with workers based on your needs, interests, language and preferences, and you can ask for a change at any time.",
+  },
+  {
+    q: "Are your support workers screened?",
+    a: "Yes. Our workers hold an NDIS Worker Screening clearance and complete the NDIS Worker Orientation Module, along with training for the supports they provide.",
+  },
+  {
+    q: "How do I make a complaint or give feedback?",
+    a: "Tell your support worker, call us or email us. We take every complaint seriously and will respond quickly. You can also contact the NDIS Quality and Safeguards Commission on 1800 035 544.",
+  },
+];
+
 const Faq = () => {
-  const [active, setActive] = useState("collapse1");
-  const active_ = (value) => (value === active ? "active-accordion" : "");
-  const [video, setVideo] = useState(false);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
-    <Layouts>
-      {video && <VideoPopup close={setVideo} />}
-      <PageBanner title={"Help & FAQ"} bgnone />
-      <section className="faq-section section-gap">
+    <Layouts footer="default">
+      <Head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      </Head>
+      <PageBanner title={"Frequently Asked Questions"} pageName="FAQ" />
+      <section className="section-gap">
         <div className="container">
           <div className="row justify-content-center">
-            <div className="col-lg-7">
-              <div className="faq-page-content pr-xl-4">
-                <h3 className="faq-title">Frequently Asked Questions</h3>
-                <p className="mb-35">
-                  Amet consectetur adipiscing sed eiusmod tempor incididunt
-                  labore et dolore magna aliqua. Quis ipsum suspendisse ultrices
-                  gravida. Risus commodo viverra maecenas accumsan lacus vel
-                  facilisis.
+            <div className="col-lg-10">
+              {FAQS.map((f) => (
+                <div key={f.q} className="mb-40">
+                  <h2 className="mb-10" style={{ fontSize: 22 }}>{f.q}</h2>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+              <div className="p-4" style={{ background: "#f5f6fa", borderRadius: 8 }}>
+                <h2 className="mb-15" style={{ fontSize: 22 }}>Still have a question?</h2>
+                <p className="mb-20">
+                  Call <a href="tel:+61430383697">0430 383 697</a> or{" "}
+                  <Link href="/contact"><a>send us a message</a></Link>. You can also browse{" "}
+                  <Link href="/service"><a>our services</a></Link>.
                 </p>
-                <Accordion
-                  defaultActiveKey="collapse1"
-                  className="accordion"
-                  id="accordionFaq"
-                >
-                  <div className={`accordion-item ${active_("1")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse1"
-                        onClick={() => setActive("1")}
-                        data-toggle="collapse"
-                      >
-                        <span>
-                          There Is No Such Thing As A CSS Absolute Unit
-                        </span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse1">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("2")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse2"
-                        onClick={() => setActive("2")}
-                        data-toggle="collapse"
-                      >
-                        <span>Build An E-Commerce Site With Angular</span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse2">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("3")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse3"
-                        onClick={() => setActive("3")}
-                        data-toggle="collapse"
-                      >
-                        <span>
-                          There Is No Such Thing As A CSS Absolute Unit
-                        </span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse3">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("4")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse4"
-                        onClick={() => setActive("4")}
-                        data-toggle="collapse"
-                      >
-                        <span>
-                          A Guide To Attracting Clients To Your Agency
-                        </span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse4">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("5")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse5"
-                        onClick={() => setActive("5")}
-                        data-toggle="collapse"
-                      >
-                        <span>
-                          {` Useful Front-End boilerplate's And Starter Kits`}
-                        </span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse5">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("6")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse6"
-                        onClick={() => setActive("6")}
-                        data-toggle="collapse"
-                      >
-                        <span>
-                          There Is No Such Thing As A CSS Absolute Unit
-                        </span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse6">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("7")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse7"
-                        onClick={() => setActive("7")}
-                        data-toggle="collapse"
-                      >
-                        <span>Primer On CSS Container Queries</span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse7">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("8")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse8"
-                        onClick={() => setActive("8")}
-                        data-toggle="collapse"
-                      >
-                        <span>
-                          Newly Supported, Modern CSS Pseudo-Class Selectors
-                        </span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse8">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("9")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse9"
-                        onClick={() => setActive("9")}
-                        data-toggle="collapse"
-                      >
-                        <span>
-                          Useful VS Code Extensions For Front-End Developers
-                        </span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse9">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("10")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse10"
-                        onClick={() => setActive("10")}
-                        data-toggle="collapse"
-                      >
-                        <span>
-                          There Is No Such Thing As A CSS Absolute Unit
-                        </span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse10">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("11")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse11"
-                        onClick={() => setActive("11")}
-                        data-toggle="collapse"
-                      >
-                        <span>Primer On CSS Container Queries</span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse11">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                  <div className={`accordion-item ${active_("11")}`}>
-                    <div className="accordion-header">
-                      <Accordion.Toggle
-                        as="h6"
-                        eventKey="collapse11"
-                        onClick={() => setActive("11")}
-                        data-toggle="collapse"
-                      >
-                        <span>
-                          Newly Supported, Modern CSS Pseudo-Class Selectors
-                        </span>
-                      </Accordion.Toggle>
-                    </div>
-                    <Accordion.Collapse eventKey="collapse11">
-                      <div className="accordion-content">
-                        <p>
-                          Sed ut perspiciatis unde omnis iste natus error volup
-                          cusantium doloremque laudantium, totam rem aperiam
-                          eaque ipsa quae abillo inventore veritatis et quasi
-                          architecto beatae
-                        </p>
-                      </div>
-                    </Accordion.Collapse>
-                  </div>
-                </Accordion>
-              </div>
-            </div>
-            <div className="col-lg-5 col-md-10">
-              <div className="faq-sidebar">
-                <div className="search-widget mb-50">
-                  <h3 className="search-title">Frequently Asked Questions</h3>
-                  <form onSubmit={(e) => e.preventDefault()} action="#">
-                    <input type="search" placeholder="Search Here" />
-                    <button type="submit">
-                      <i className="fas fa-search"></i>
-                    </button>
-                  </form>
-                </div>
-                <div className="video-widget">
-                  <img src="assets/img/section-img/faq-video.jpg" alt="Image" />
-
-                  <a
-                    href="#"
-                    className="video-popup"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setVideo(true);
-                    }}
-                  >
-                    <i className="fas fa-play"></i>
-                  </a>
-                </div>
               </div>
             </div>
           </div>
@@ -347,4 +96,5 @@ const Faq = () => {
     </Layouts>
   );
 };
+
 export default Faq;

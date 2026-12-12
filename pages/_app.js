@@ -2,6 +2,7 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import { Fragment } from "react";
 import "../styles/globals.css";
+import { services } from "../src/data/services";
 
 const SITE = "https://www.merrycare.com.au";
 const NAME = "Merry Care Services";
@@ -47,12 +48,26 @@ const PAGES = {
     description:
       "Refer a participant to Merry Care Services in a few minutes. Families, support coordinators and plan managers welcome.",
   },
+  "/areas-we-serve": {
+    title: "Areas We Serve | NDIS Provider Glen Waverley & Monash",
+    description:
+      "NDIS disability support in Glen Waverley, Mount Waverley, Wheelers Hill, Mulgrave, Clayton, Oakleigh and nearby suburbs in Melbourne's south east.",
+  },
+  "/faq": {
+    title: "NDIS Questions Answered | FAQ | Merry Care Services",
+    description:
+      "Answers about our NDIS services, areas, costs, referrals, hours and support workers. Registered NDIS provider in Glen Waverley, VIC.",
+  },
   "/privacy": {
     title: "Privacy Policy | Merry Care Services",
     description:
       "How Merry Care Services collects, uses and protects personal information.",
   },
 };
+
+services.forEach((s) => {
+  PAGES["/services/" + s.slug] = { title: s.title, description: s.description };
+});
 
 const schema = {
   "@context": "https://schema.org",
@@ -106,7 +121,8 @@ const schema = {
 };
 
 function MyApp({ Component, pageProps }) {
-  const { pathname } = useRouter();
+  const { asPath } = useRouter();
+  const pathname = asPath.split(/[?#]/)[0].replace(/\/$/, "") || "/";
   const page = PAGES[pathname] || PAGES["/"];
   const url = SITE + (pathname === "/" ? "/" : pathname);
 
