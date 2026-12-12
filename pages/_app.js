@@ -70,10 +70,8 @@ const schema = {
   taxID: "98 643 229 743",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "21 Nottingham Street",
     addressLocality: "Glen Waverley",
     addressRegion: "VIC",
-    postalCode: "3150",
     addressCountry: "AU",
   },
   areaServed: [
